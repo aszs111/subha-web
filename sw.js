@@ -1,5 +1,5 @@
 // يعمل التطبيق دون إنترنت بعد أول فتح
-const VERSION = 'subha-v12';
+const VERSION = 'subha-v13';
 const FILES = [
  "./",
  "index.html",
@@ -71,6 +71,7 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   // الكود: الشبكة أولًا لتصل التحديثات، ثم النسخة المحفوظة. والصور والأصوات: المحفوظة أولًا.
   const url = new URL(e.request.url);
+  if (url.origin !== location.origin) return; // العدّاد وغيره من خارج الموقع: يمر مباشرة
   const code = /\.(html|js|css|webmanifest)$/.test(url.pathname) || url.pathname.endsWith('/');
   if (code) {
     e.respondWith(fetch(e.request).then(r => { const cp = r.clone(); caches.open(VERSION).then(c => c.put(e.request, cp)); return r; }).catch(() => caches.match(e.request)));
