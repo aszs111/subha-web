@@ -184,13 +184,27 @@ function renderCount(pop) {
   td.classList.toggle('done', done);
 }
 
+let lastReset = null;   // [رقم الذكر، العدد قبل التصفير]
 function doReset() {
-  const d = cur(), old = d.count;
+  const d = cur();
+  if (d.count > 0) lastReset = [d.id, d.count];
   d.count = 0; save(); render();
-  if (old > 0) snack('أُعيد العدّ إلى الصفر', 'تراجع', () => { cur().count = old; save(); render(); });
+}
+// التراجع: يُرجع آخر تصفير، وإلا يُنقص خرزة واحدة
+function undo() {
+  const d = cur();
+  if (lastReset && lastReset[0] === d.id && d.count === 0) { d.count = lastReset[1]; lastReset = null; }
+  else {
+    lastReset = null;
+    if (d.count <= 0) return;
+    d.count--; d.total = Math.max(0, d.total - 1);
+    if (d.day === todayEpoch()) d.today = Math.max(0, d.today - 1);
+  }
+  save(); render(); vib(15);
 }
 
 $('#btnReset').onclick = doReset;
+$('#undoBtn').onclick = undo;
 $('#btnSettings').onclick = () => openSettings();
 $('#vol').oninput = e => { S.volume = +e.target.value; save(); };
 $('#vol').onchange = () => { if (S.sound) Sound.clack(); };
@@ -559,7 +573,8 @@ const TIPS = [
   ['tap', 'زر النقر', 'اضغط هذا الزر لتُسقط خرزة إن لم ترد السحب.\nواضغط عليه مطولًا لتصفير العداد.'],
   ['mic', 'العدّ بالصوت', 'سجّل بصمة الذكر بصوتك ثلاث مرات، ثم اضغط هنا وقل الذكر: تسقط خرزة مع كل مرة يطابق فيها نطقك بصمتك، ولا يستجيب لغيره.'],
   ['volume', 'مستوى الصوت', 'اسحب هذا الشريط لتخفض صوت فرقعة الخرز أو ترفعه.'],
-  ['reset', 'إعادة', 'يعيد العدّ إلى الصفر، ويظهر بعده زر «تراجع» إن ضغطته خطأً.'],
+  ['reset', 'إعادة', 'يعيد العدّ إلى الصفر. وإن ضغطته خطأً فاضغط زر التراجع بجانب الميكروفون.'],
+  ['undo', 'تراجع', 'يُرجع العدد بعد التصفير، وإلا فيُنقص خرزة واحدة إن زادت خطأً.'],
   ['settings', 'الإعدادات', 'الصوت والاهتزاز، والخطة وعدد المرات، والعدّ بالصوت، والخلفية، وتأرجح الخيط مع ميل الجوال، وإعادة عرض هذه التلميحات.'],
 ];
 function showTips() {
