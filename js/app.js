@@ -205,6 +205,50 @@ function undo() {
 
 $('#btnReset').onclick = doReset;
 $('#undoBtn').onclick = undo;
+
+/* ───────────── حفظ موضع الوقوف واستئنافه ───────────── */
+if (!Array.isArray(S.saved)) S.saved = [];
+function savedBadge() {
+  S.saved = S.saved.filter(v => S.adhkar.some(d => d.id === v.id));
+  const b = $('#saveBadge'); b.textContent = ar(S.saved.length); b.classList.toggle('hidden', !S.saved.length);
+}
+function savedWhen(at) {
+  const t = new Date(at), days = Math.round((new Date().setHours(0,0,0,0) - new Date(at).setHours(0,0,0,0)) / 864e5);
+  const hm = ar(t.getHours()) + ':' + ar(String(t.getMinutes()).padStart(2, '0'));
+  return days === 0 ? 'اليوم ' + hm : days === 1 ? 'أمس ' + hm : 'قبل ' + ar(days) + ' أيام';
+}
+function openSaved() {
+  savedBadge();
+  const d = cur();
+  const esc = t => t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  const rows = S.saved.map(v => {
+    const x = S.adhkar.find(a => a.id === v.id); if (!x) return '';
+    return `<div class="svrow" data-id="${v.id}"><span class="t">${esc(x.text)}<span class="w">${savedWhen(v.at)}</span></span><span class="n">${ar(v.count)}</span><button class="x" data-del="${v.id}" aria-label="حذف">✕</button></div>`;
+  }).join('');
+  openDialog(`<div class="dhd"><h2 style="color:var(--gold-pale)">مواضع الوقوف</h2><button class="x" data-close aria-label="إغلاق">✕</button></div>
+    <button class="svnow" id="svNow" ${d.count > 0 ? '' : 'disabled'}><span class="a">${d.count > 0 ? 'احفظ ما وصلتَ إليه' : 'لم تبدأ العدّ في هذا الذكر بعد'}</span>${esc(d.text)} — ${ar(d.count)}</button>
+    ${S.saved.length ? '<div style="opacity:.7;margin-bottom:6px">اضغط ذكرًا لتكمل من حيث توقفت:</div><div class="svlist">' + rows + '</div>'
+      : '<div style="opacity:.6;text-align:center">لا مواضع محفوظة. احفظ عددك إذا توقفت، ثم ارجع إليه من هنا.</div>'}
+    <div class="actions"><button class="textbtn" data-close>إغلاق</button></div>`);
+  const dl = $('#dialog');
+  $('#svNow').onclick = () => {
+    const c = cur(); if (c.count <= 0) return;
+    S.saved = S.saved.filter(v => v.id !== c.id); S.saved.unshift({ id: c.id, count: c.count, at: Date.now() });
+    save(); savedBadge(); closeDialog(); snack(`حُفظ: ${c.text} — ${ar(c.count)}`);
+  };
+  dl.querySelectorAll('[data-del]').forEach(b => b.onclick = e => {
+    e.stopPropagation(); const id = +b.dataset.del;
+    S.saved = S.saved.filter(v => v.id !== id); save(); savedBadge(); closeDialog(); openSaved();
+  });
+  dl.querySelectorAll('.svrow').forEach(r => r.onclick = () => {
+    const id = +r.dataset.id, v = S.saved.find(x => x.id === id), x = S.adhkar.find(a => a.id === id);
+    if (!v || !x) return;
+    S.current = id; x.count = v.count; S.saved = S.saved.filter(y => y.id !== id);
+    save(); savedBadge(); closeDialog(); render(true);
+  });
+}
+$('#saveBtn').onclick = openSaved;
+savedBadge();
 $('#btnSettings').onclick = () => openSettings();
 $('#vol').oninput = e => { S.volume = +e.target.value; save(); };
 $('#vol').onchange = () => { if (S.sound) Sound.clack(); };
@@ -575,6 +619,7 @@ const TIPS = [
   ['volume', 'مستوى الصوت', 'اسحب هذا الشريط لتخفض صوت فرقعة الخرز أو ترفعه.'],
   ['reset', 'إعادة', 'يعيد العدّ إلى الصفر. وإن ضغطته خطأً فاضغط زر التراجع بجانب الميكروفون.'],
   ['undo', 'تراجع', 'يُرجع العدد بعد التصفير، وإلا فيُنقص خرزة واحدة إن زادت خطأً.'],
+  ['save', 'حفظ موضع الوقوف', 'إذا توقفت فاضغط هنا ثم «احفظ ما وصلتَ إليه»، فيُحفظ الذكر وعدده. وإذا أردت أن تكمل فاضغطه واختر الذكر من القائمة، فتستأنف من العدد نفسه.'],
   ['settings', 'الإعدادات', 'الصوت والاهتزاز، والخطة وعدد المرات، والعدّ بالصوت، والخلفية، وتأرجح الخيط مع ميل الجوال، وإعادة عرض هذه التلميحات.'],
 ];
 function showTips() {

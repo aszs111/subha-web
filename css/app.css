@@ -73,6 +73,20 @@ button.icon:active { background: rgba(255,255,255,.08); }
 #undoBtn { position: absolute; left: 150px; bottom: calc(var(--safe-bottom) + 120px); width: 56px; height: 56px; display: grid; place-items: center; }
 #undoBtn svg { width: 46px; height: 46px; padding: 11px; border-radius: 50%; background: rgba(255,255,255,.07); border: 1px solid color-mix(in srgb, var(--btn) 50%, transparent); fill: rgba(247,239,218,.7); transform: scaleX(-1); }
 #undoBtn:active svg { background: rgba(255,255,255,.16); }
+#saveBtn { position: absolute; left: 18px; bottom: calc(var(--safe-bottom) + 250px); width: 60px; height: 60px; display: grid; place-items: center; }
+#saveBtn svg { width: 50px; height: 50px; padding: 12px; border-radius: 50%; background: rgba(255,255,255,.07); border: 1px solid color-mix(in srgb, var(--btn) 50%, transparent); fill: rgba(247,239,218,.75); }
+#saveBtn:active svg { background: rgba(255,255,255,.16); }
+#saveBtn b { position: absolute; top: 2px; right: 2px; min-width: 20px; height: 20px; border-radius: 10px; background: var(--btn); color: #000; font-size: 13px; line-height: 21px; text-align: center; }
+.svnow { width: 100%; text-align: right; border-radius: 14px; padding: 12px 14px; background: rgba(217,185,91,.18); border: 1px solid rgba(217,185,91,.5); color: inherit; font: inherit; margin-bottom: 14px; }
+.svnow:disabled { background: rgba(217,185,91,.06); }
+.svnow .a { color: var(--gold, #D9B95B); font-weight: 700; display: block; }
+.svlist { max-height: 46vh; overflow-y: auto; }
+.svrow { display: flex; align-items: center; gap: 6px; padding: 8px 0; border-bottom: 1px solid rgba(217,185,91,.15); cursor: pointer; }
+.svrow .t { flex: 1; }
+.svrow .w { display: block; font-size: 14px; opacity: .45; }
+.svrow .n { color: #D9B95B; font-weight: 700; font-size: 24px; padding: 0 8px; }
+.svrow .x { background: none; border: 0; color: rgba(247,239,218,.4); font-size: 18px; padding: 6px 8px; }
+.dhd { display: flex; align-items: center; } .dhd h2 { flex: 1; } .dhd .x { background: none; border: 0; color: rgba(247,239,218,.6); font-size: 22px; }
 #micBtn {
   position: absolute; left: 150px; bottom: calc(var(--safe-bottom) + 60px);
   width: 56px; height: 56px; display: grid; place-items: center;
