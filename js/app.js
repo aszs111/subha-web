@@ -243,7 +243,7 @@ function openSaved() {
   dl.querySelectorAll('.svrow').forEach(r => r.onclick = () => {
     const id = +r.dataset.id, v = S.saved.find(x => x.id === id), x = S.adhkar.find(a => a.id === id);
     if (!v || !x) return;
-    S.current = id; x.count = v.count; S.saved = S.saved.filter(y => y.id !== id);
+    S.current = id; x.count = v.count; x.target = 0; S.saved = S.saved.filter(y => y.id !== id);
     save(); savedBadge(); closeDialog(); render(true);
   });
 }
