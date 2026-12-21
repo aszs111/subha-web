@@ -668,6 +668,29 @@ function showTips() {
   window.addEventListener('resize', re);
 }
 
+/* ───────────── رابط أذكار ما بعد الصلاة (?adhkar=salah) ─────────────
+   يستعمله تطبيق «سكينة» (مواقيت الصلاة) في تذكير ما بعد الصلاة:
+   يبدأ من «سبحان الله» ٣٣ ثم «الحمد لله» ٣٣ ثم «الله أكبر» ٣٣ بعدّ جديد. */
+(function salahAdhkarLink() {
+  const q = new URLSearchParams(location.search);
+  if (q.get('adhkar') !== 'salah') return;
+  history.replaceState(null, '', location.pathname); // حتى لا يتكرر عند إعادة التحميل
+  const plain = s => String(s).replace(/[\u064B-\u065F\u0670\u06E1]/g, '').replace(/\s+/g, ' ').trim();
+  const SEQ = [['سُبْحَانَ اللهِ', 33], ['الْحَمْدُ لِلّٰهِ', 33], ['اللهُ أَكْبَرُ', 33]];
+  let first = null;
+  for (const [t, g] of SEQ) {
+    let d = S.adhkar.find(x => plain(x.text) === plain(t));
+    if (!d) {
+      d = { id: Math.max(0, ...S.adhkar.map(x => x.id)) + 1, text: t, target: g, count: 0, total: 0, bead: 'olive', today: 0, day: 0, fadl: fadlOf(t) };
+      S.adhkar.push(d);
+    }
+    d.count = 0;
+    first = first || d;
+  }
+  S.current = first.id; save();
+  setTimeout(() => snack('أذكار ما بعد الصلاة: سبحان الله ٣٣، ثم الحمد لله ٣٣، ثم الله أكبر ٣٣'), 900);
+})();
+
 /* ───────────── البدء ───────────── */
 render().then(() => {
   keepAwake(S.keepOn);
