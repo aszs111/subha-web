@@ -1,5 +1,5 @@
 // يعمل التطبيق دون إنترنت بعد أول فتح
-const VERSION = 'subha-v16';
+const VERSION = 'subha-v17';
 const FILES = [
  "./",
  "index.html",
@@ -12,6 +12,7 @@ const FILES = [
  "icons/icon-192.png",
  "icons/icon-512.png",
  "icons/apple-touch-icon.png",
+ "assets/faida_zyada.webp",
  "assets/beads/bead_agate_0.webp",
  "assets/beads/bead_agate_1.webp",
  "assets/beads/bead_agate_2.webp",

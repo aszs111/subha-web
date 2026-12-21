@@ -248,6 +248,16 @@ function openSaved() {
   });
 }
 $('#saveBtn').onclick = openSaved;
+
+/* سؤال الزيادة على العدد: صورة الفائدة بملء الشاشة */
+$('#faidaQ').onclick = () => {
+  const v = document.createElement('div'); v.id = 'faidaView';
+  v.innerHTML = '<img src="assets/faida_zyada.webp" alt="الزيادة على المقدّر في التسبيح"><button class="x" aria-label="إغلاق">✕</button>';
+  const close = () => { v.remove(); removeEventListener('popstate', close); };
+  v.onclick = () => { if (history.state && history.state.f) history.back(); else close(); };
+  history.pushState({ f: 1 }, ''); addEventListener('popstate', close);
+  document.body.appendChild(v);
+};
 savedBadge();
 $('#btnSettings').onclick = () => openSettings();
 $('#vol').oninput = e => { S.volume = +e.target.value; save(); };
@@ -614,6 +624,7 @@ const TIPS = [
   ['strand', 'شكل الخرز', 'اضغط على الخرز ضغطة خفيفة دون سحب لتختار نوعه: زيتون، كهرمان، فيروز، يُسر وغيرها. ولكل ذكر خرزه الخاص.'],
   ['dhikr', 'الأذكار وفضلها', 'اضغط على الذكر مطولًا لفتح قائمة الأذكار: تختار منها، وتضيف وتعدّل، وتحدد عدد كل ذكر.\nوانقر عليه نقرتين لترى فضله من السنة.\nواسحب عليه يمينًا أو يسارًا للتنقل بين الأذكار.'],
   ['count', 'العدد', 'هنا عدد ما سبّحت، وتحته العدد المطلوب. والمعيّنات الثلاث تمتلئ كلما أتممت ثلثه، وعند الإتمام ينتقل التطبيق إلى الذكر التالي.'],
+  ['faida', 'الزيادة على العدد', 'اضغط هذا السؤال لترى فائدة في حكم الزيادة على العدد المحدد في التسبيح ونحوه.'],
   ['tap', 'زر النقر', 'اضغط هذا الزر لتُسقط خرزة إن لم ترد السحب.\nواضغط عليه مطولًا لتصفير العداد.'],
   ['mic', 'العدّ بالصوت', 'سجّل بصمة الذكر بصوتك ثلاث مرات، ثم اضغط هنا وقل الذكر: تسقط خرزة مع كل مرة يطابق فيها نطقك بصمتك، ولا يستجيب لغيره.'],
   ['volume', 'مستوى الصوت', 'اسحب هذا الشريط لتخفض صوت فرقعة الخرز أو ترفعه.'],
