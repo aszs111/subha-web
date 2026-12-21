@@ -189,6 +189,6 @@ textarea.field { min-height: 80px; resize: vertical; }
 /* سؤال الزيادة على العدد وصورة الفائدة */
 #faidaQ { background: none; border: 0; color: var(--accent); opacity: .85; font: inherit; font-size: 17px; text-decoration: underline; text-underline-offset: 4px; padding: 6px 8px 2px; cursor: pointer; text-align: center; }
 #faidaQ:active { opacity: .55; }
-#faidaView { position: fixed; inset: 0; z-index: 40; background: #000; display: grid; place-items: center; padding: 12px; animation: fadein .15s; }
-#faidaView img { max-width: 100%; max-height: 100%; object-fit: contain; }
+#faidaView { position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.92); display: grid; place-items: center; padding: 12px; animation: fadein .15s; }
+#faidaView img { max-width: 75vw; max-height: 75vh; max-height: 75dvh; object-fit: contain; }
 #faidaView .x { position: absolute; top: calc(env(safe-area-inset-top) + 8px); left: 10px; background: rgba(255,255,255,.1); border: 0; color: #F7EFDA; font-size: 24px; width: 44px; height: 44px; border-radius: 50%; }
