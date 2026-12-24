@@ -18,6 +18,14 @@ const BEAD_STYLES = [
   { id: 'crescent', name: 'هلال', thread: '#7A1414', accent: '#E0604A', button: '#A3201A', translucent: true },
   { id: 'jade_spool', name: 'يشم بكرة', thread: '#6B7A3A', accent: '#B9C98A', button: '#7E8F4C', translucent: true },
   { id: 'shell_pearl', name: 'صدفة', thread: '#E3DCCB', accent: '#F3EBDD', button: '#E9E1D2' },
+  { id: 'pearl_gold', name: 'لؤلؤ مذهّب', thread: '#D9B95B', accent: '#F3E6BE', button: '#E6DDCB' },
+  { id: 'onyx_gold', name: 'جزع منقوش', thread: '#C9A24A', accent: '#E2C06A', button: '#1A1A1A' },
+  { id: 'lapis_royal', name: 'لازورد ملكي', thread: '#1E2A5A', accent: '#7F96E8', button: '#1F3590' },
+  { id: 'oud_barrel', name: 'عود', thread: '#4A3020', accent: '#B8875A', button: '#4E3322' },
+  { id: 'jade_green', name: 'يشم أخضر', thread: '#1E5A2A', accent: '#5CCB78', button: '#1E7A36', translucent: true },
+  { id: 'tiger_eye', name: 'عين النمر', thread: '#4A2E14', accent: '#E0A848', button: '#8A5A1C' },
+  { id: 'amber_barrel', name: 'كهرمان برميلي', thread: '#5A3A1E', accent: '#F0A848', button: '#C9731C' },
+  { id: 'malachite', name: 'ملكيت', thread: '#0E4A30', accent: '#4FC08A', button: '#11704A' },
 ];
 const beadStyle = id => BEAD_STYLES.find(s => s.id === id) || BEAD_STYLES[0];
 
