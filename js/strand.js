@@ -10,6 +10,14 @@ const BEAD_STYLES = [
   { id: 'lapis', name: 'لازورد', thread: '#D9B95B', accent: '#9DB4FF', button: '#2B48B0' },
   { id: 'pearl', name: 'لؤلؤ', thread: '#E8E0CC', accent: '#F3E6BE', button: '#E6DDCB' },
   { id: 'jade', name: 'يَشْم', thread: '#D9B95B', accent: '#7BD9A0', button: '#2F8F5B' },
+  { id: 'amber_melon', name: 'كهرمان مضلّع', thread: '#8E5A1F', accent: '#F0A63A', button: '#D9861A', translucent: true },
+  { id: 'ebony_spool', name: 'أبنوس', thread: '#C9B48A', accent: '#C9A57A', button: '#2A1C14' },
+  { id: 'ivory_pumpkin', name: 'عاج', thread: '#D9C9A0', accent: '#EDE2C6', button: '#E3D6B6' },
+  { id: 'turq_star', name: 'نجمة فيروز', thread: '#2E7F79', accent: '#4FC9B8', button: '#1F9C8C' },
+  { id: 'pine_wood', name: 'صنوبر', thread: '#6B3A1E', accent: '#C98A55', button: '#7A4524' },
+  { id: 'crescent', name: 'هلال', thread: '#7A1414', accent: '#E0604A', button: '#A3201A', translucent: true },
+  { id: 'jade_spool', name: 'يشم بكرة', thread: '#6B7A3A', accent: '#B9C98A', button: '#7E8F4C', translucent: true },
+  { id: 'shell_pearl', name: 'صدفة', thread: '#E3DCCB', accent: '#F3EBDD', button: '#E9E1D2' },
 ];
 const beadStyle = id => BEAD_STYLES.find(s => s.id === id) || BEAD_STYLES[0];
 
