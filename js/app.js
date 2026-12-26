@@ -475,7 +475,7 @@ function openBeads(push = true) {
     const bg = S.bg === 'green' ? '#062B1C' : '#040404';
     page.querySelectorAll('.strandItem').forEach(el => {
       BeadArt.load(el.dataset.s).then(art => drawPreview(el.querySelector('canvas'), art, bg));
-      el.onclick = () => {
+      const pick = () => {
         d.bead = el.dataset.s; save();
         page.querySelectorAll('.strandItem').forEach(x => {
           const st = beadStyle(x.dataset.s), on = x.dataset.s === d.bead;
@@ -484,6 +484,14 @@ function openBeads(push = true) {
           x.querySelector('.bar2').style.background = on ? st.accent : 'transparent';
         });
       };
+      // نقرة: اختيار. نقرتان أو ضغطة مطوّلة: اختيار ثم الرجوع إلى الشاشة الرئيسية
+      let lpT = 0, lpDone = false;
+      el.onclick = () => { if (lpDone) { lpDone = false; return; } pick(); };
+      el.ondblclick = () => { pick(); back(); };
+      el.addEventListener('pointerdown', () => { lpDone = false; clearTimeout(lpT); lpT = setTimeout(() => { lpDone = true; pick(); back(); }, 550); });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => el.addEventListener(t, () => clearTimeout(lpT)));
+      el.addEventListener('pointermove', e => { if (Math.abs(e.movementX) + Math.abs(e.movementY) > 3) clearTimeout(lpT); });
+      el.oncontextmenu = e => e.preventDefault();
     });
     $('#allB').onclick = () => { S.adhkar.forEach(x => x.bead = d.bead); save(); snack('صار هذا الخرز لكل الأذكار'); };
   }, push);
@@ -621,7 +629,7 @@ function openEnroll(d, onDone) {
 /* ───────────── التلميحات ───────────── */
 const TIPS = [
   ['strand', 'اسحب الخرزة', 'أمسك الخرزة السفلى من المجموعة العليا وحرّكها بإصبعك صعودًا ونزولًا كما تشاء، ولا تُحسب حتى تنزلها إلى المجموعة السفلى. وإن أفلتّها في منتصف الطريق رجعت إلى مكانها. وكل سحبة تُسقط خرزة واحدة فقط.'],
-  ['strand', 'شكل الخرز', 'اضغط على الخرز ضغطة خفيفة دون سحب لتختار نوعه: زيتون، كهرمان، فيروز، يُسر وغيرها. ولكل ذكر خرزه الخاص.'],
+  ['strand', 'شكل الخرز', 'اضغط على الخرز ضغطة خفيفة دون سحب لتختار نوعه: زيتون، كهرمان، فيروز، يُسر وغيرها. ولكل ذكر خرزه الخاص. وفي صفحة الأشكال: انقر الشكل نقرتين أو اضغطه مطوّلًا ليُختار وترجع إلى الشاشة الرئيسية.'],
   ['dhikr', 'الأذكار وفضلها', 'اضغط على الذكر مطولًا لفتح قائمة الأذكار: تختار منها، وتضيف وتعدّل، وتحدد عدد كل ذكر.\nوانقر عليه نقرتين لترى فضله من السنة.\nواسحب عليه يمينًا أو يسارًا للتنقل بين الأذكار.'],
   ['count', 'العدد', 'هنا عدد ما سبّحت، وتحته العدد المطلوب. والمعيّنات الثلاث تمتلئ كلما أتممت ثلثه، وعند الإتمام ينتقل التطبيق إلى الذكر التالي.'],
   ['faida', 'الزيادة على العدد', 'اضغط هذا السؤال لترى فائدة في حكم الزيادة على العدد المحدد في التسبيح ونحوه.'],
