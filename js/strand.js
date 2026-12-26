@@ -26,6 +26,17 @@ const BEAD_STYLES = [
   { id: 'tiger_eye', name: 'عين النمر', thread: '#4A2E14', accent: '#E0A848', button: '#8A5A1C' },
   { id: 'amber_barrel', name: 'كهرمان برميلي', thread: '#5A3A1E', accent: '#F0A848', button: '#C9731C' },
   { id: 'malachite', name: 'ملكيت', thread: '#0E4A30', accent: '#4FC08A', button: '#11704A' },
+  { id: 'tiger_purple', name: 'عين النمر البنفسجي', thread: '#3A2350', accent: '#A88BE8', button: '#5B3A8E' },
+  { id: 'obsidian', name: 'أوبسيديان', thread: '#6E6E78', accent: '#B8B8C8', button: '#18181C' },
+  { id: 'turq_african', name: 'فيروز أفريقي', thread: '#2E6E72', accent: '#6FD6D8', button: '#2A9A9E' },
+  { id: 'hematite', name: 'هيماتيت', thread: '#6A6E74', accent: '#C8CCD2', button: '#4A4E54' },
+  { id: 'onyx', name: 'أونكس', thread: '#3A4058', accent: '#8A96C0', button: '#121624' },
+  { id: 'kyanite', name: 'كيانيت', thread: '#1E3070', accent: '#7F9EF0', button: '#24409A' },
+  { id: 'agate_purple', name: 'عقيق بنفسجي', thread: '#5A3A7A', accent: '#C9A8E8', button: '#7E5AA8' },
+  { id: 'ruby', name: 'ياقوت', thread: '#5A0A1A', accent: '#E85070', button: '#8E1028' },
+  { id: 'agate_green', name: 'عقيق أخضر', thread: '#1E5A40', accent: '#7FD0A8', button: '#2A7A56' },
+  { id: 'labradorite', name: 'لابرادوريت', thread: '#5A6068', accent: '#8FB8F0', button: '#56606A' },
+  { id: 'emerald', name: 'زمرد', thread: '#0E4A2E', accent: '#4FD08E', button: '#137A48' },
 ];
 const beadStyle = id => BEAD_STYLES.find(s => s.id === id) || BEAD_STYLES[0];
 
