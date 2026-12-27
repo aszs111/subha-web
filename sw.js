@@ -1,5 +1,5 @@
 // يعمل التطبيق دون إنترنت بعد أول فتح
-const VERSION = 'subha-v23';
+const VERSION = 'subha-v24';
 const FILES = [
  "./",
  "index.html",
@@ -148,6 +148,21 @@ const FILES = [
  "assets/beads/bead_emerald_2.webp",
  "assets/beads/disc_emerald.webp",
  "assets/beads/imam_emerald.webp",
+ "assets/beads/bead_billiard_0.webp",
+ "assets/beads/bead_billiard_1.webp",
+ "assets/beads/bead_billiard_2.webp",
+ "assets/beads/disc_billiard.webp",
+ "assets/beads/imam_billiard.webp",
+ "assets/beads/bead_sorental_0.webp",
+ "assets/beads/bead_sorental_1.webp",
+ "assets/beads/bead_sorental_2.webp",
+ "assets/beads/disc_sorental.webp",
+ "assets/beads/imam_sorental.webp",
+ "assets/beads/bead_faturan_green_0.webp",
+ "assets/beads/bead_faturan_green_1.webp",
+ "assets/beads/bead_faturan_green_2.webp",
+ "assets/beads/disc_faturan_green.webp",
+ "assets/beads/imam_faturan_green.webp",
  "assets/beads/bead_agate_0.webp",
  "assets/beads/bead_agate_1.webp",
  "assets/beads/bead_agate_2.webp",

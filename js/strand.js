@@ -37,6 +37,9 @@ const BEAD_STYLES = [
   { id: 'agate_green', name: 'عقيق أخضر', thread: '#1E5A40', accent: '#7FD0A8', button: '#2A7A56' },
   { id: 'labradorite', name: 'لابرادوريت', thread: '#5A6068', accent: '#8FB8F0', button: '#56606A' },
   { id: 'emerald', name: 'زمرد', thread: '#0E4A2E', accent: '#4FD08E', button: '#137A48' },
+  { id: 'billiard', name: 'بلياردو عنابي', thread: '#B8323A', accent: '#E8C9A0', button: '#9E2A32' },
+  { id: 'sorental', name: 'سورينتال', thread: '#C9842A', accent: '#6FB8C0', button: '#1A1414' },
+  { id: 'faturan_green', name: 'فاتوران فيروزي', thread: '#C9A23A', accent: '#D8B878', button: '#8A7A48' },
 ];
 const beadStyle = id => BEAD_STYLES.find(s => s.id === id) || BEAD_STYLES[0];
 
