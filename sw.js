@@ -1,5 +1,5 @@
 // يعمل التطبيق دون إنترنت بعد أول فتح
-const VERSION = 'subha-v27';
+const VERSION = 'subha-v28';
 const FILES = [
  "./",
  "index.html",

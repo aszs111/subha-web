@@ -59,8 +59,8 @@ button.icon { width: 48px; height: 48px; display: grid; place-items: center; col
 button.icon:active { background: rgba(255,255,255,.08); }
 
 #tapBtn {
-  position: absolute; left: 22px; bottom: calc(var(--safe-bottom) + 60px);
-  width: 118px; height: 118px; border: 0; padding: 0; border-radius: 50%;
+  position: absolute; left: 84px; bottom: calc(var(--safe-bottom) + 50px);
+  width: 160px; height: 160px; border: 0; padding: 0; border-radius: 50%;
   background-color: transparent; background-repeat: no-repeat; background-size: 1600% 100%; background-position: 0 0;
   filter: drop-shadow(0 10px 12px rgba(0,0,0,.55));
   transition: transform .08s;
@@ -191,3 +191,6 @@ textarea.field { min-height: 80px; resize: vertical; }
 #faidaView { position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.92); display: grid; place-items: center; padding: 12px; animation: fadein .15s; }
 #faidaView img { max-width: 75vw; max-height: 75vh; max-height: 75dvh; object-fit: contain; }
 #faidaView .x { position: absolute; top: calc(env(safe-area-inset-top) + 8px); left: 10px; background: rgba(255,255,255,.1); border: 0; color: #F7EFDA; font-size: 24px; width: 44px; height: 44px; border-radius: 50%; }
+
+/* أُزيل زرّا التراجع والميكروفون من الشاشة الرئيسية بطلب صاحب التطبيق، وكبر زر العدّ مكانهما */
+#micBtn, #undoBtn { display: none !important; }
