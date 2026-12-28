@@ -289,22 +289,62 @@ $('#vol').onchange = () => { if (S.sound) Sound.clack(); };
   box.addEventListener('contextmenu', e => e.preventDefault());
 })();
 
-// زر النقر: ضغطة تُسقط خرزة، وضغطة مطولة تصفّر العداد
-(() => {
-  const b = $('#tapBtn');
-  let timer = null, long = false;
+// زر النقر: خرزة بشكل الخرز المختار. ضغطة تُسقط خرزة وتديرها، وسحب أفقي يديرها باليد، وضغطة مطولة تصفّر العداد
+const tapSpin = (() => {
+  const b = $('#tapBtn'), N = 16;
+  let f = 0, target = 0, vel = 0, raf = 0, style = '';
+  const draw = () => { const i = ((Math.floor(f) % N) + N) % N; b.style.backgroundPosition = `${(i / (N - 1)) * 100}% 0`; };
+  const loop = () => {
+    raf = 0;
+    if (Math.abs(vel) > 0.02) { f += vel; vel *= 0.93; target = f; }
+    else if (Math.abs(target - f) > 0.01) { f += (target - f) * 0.22; }
+    else { f = target; draw(); return; }
+    draw(); raf = requestAnimationFrame(loop);
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
+  const setStyle = id => {
+    if (id === style) return; style = id;
+    const url = `assets/beads/spin_${id}.webp`;
+    const img = new Image();
+    img.onload = () => { b.classList.remove('nospin'); b.style.backgroundImage = `url(${url})`; draw(); };
+    img.onerror = () => { b.style.backgroundImage = ''; b.classList.add('nospin'); };
+    img.src = url;
+  };
+  // كل زيادة في العدد تديرها ثُمن دورة
+  let last = null;
+  setInterval(() => {
+    const d = cur(); if (!d) return;
+    setStyle(d.bead);
+    if (last !== null && d.count > last) { vel = 0; target += N / 8; kick(); }
+    last = d.count;
+  }, 60);
+
+  let timer = null, long = false, x0 = null, lx = 0, lt = 0, drag = false, v = 0;
   b.addEventListener('pointerdown', e => {
-    e.preventDefault(); b.classList.add('down'); long = false;
+    e.preventDefault(); b.setPointerCapture(e.pointerId);
+    b.classList.add('down'); long = false; drag = false; x0 = lx = e.clientX; lt = performance.now(); v = 0; vel = 0;
     timer = setTimeout(() => { long = true; vib(40); doReset(); }, 550);
   });
-  const up = fire => () => {
+  b.addEventListener('pointermove', e => {
+    if (x0 === null) return;
+    if (!drag && Math.abs(e.clientX - x0) > 8) { drag = true; clearTimeout(timer); b.classList.remove('down'); }
+    if (drag) {
+      const df = -(e.clientX - lx) / b.offsetWidth * N * 0.5, now = performance.now();
+      v = 0.6 * v + 0.4 * df / Math.max(now - lt, 4) * 16;
+      f += df; target = f; draw(); lx = e.clientX; lt = now;
+    }
+  });
+  const end = fire => () => {
+    if (x0 === null) return;
     b.classList.remove('down'); clearTimeout(timer);
-    if (fire && !long) strand.tap();
+    if (drag) { vel = v; kick(); }
+    else if (fire && !long) strand.tap();
+    x0 = null;
   };
-  b.addEventListener('pointerup', up(true));
-  b.addEventListener('pointerleave', up(false));
-  b.addEventListener('pointercancel', up(false));
+  b.addEventListener('pointerup', end(true));
+  b.addEventListener('pointercancel', end(false));
   b.addEventListener('contextmenu', e => e.preventDefault());
+  return { setStyle };
 })();
 
 /* ───────────── العدّ بالصوت ───────────── */
@@ -633,7 +673,7 @@ const TIPS = [
   ['dhikr', 'الأذكار وفضلها', 'اضغط على الذكر مطولًا لفتح قائمة الأذكار: تختار منها، وتضيف وتعدّل، وتحدد عدد كل ذكر.\nوانقر عليه نقرتين لترى فضله من السنة.\nواسحب عليه يمينًا أو يسارًا للتنقل بين الأذكار.'],
   ['count', 'العدد', 'هنا عدد ما سبّحت، وتحته العدد المطلوب. والمعيّنات الثلاث تمتلئ كلما أتممت ثلثه، وعند الإتمام ينتقل التطبيق إلى الذكر التالي.'],
   ['faida', 'الزيادة على العدد', 'اضغط هذا السؤال لترى فائدة في حكم الزيادة على العدد المحدد في التسبيح ونحوه.'],
-  ['tap', 'زر النقر', 'اضغط هذا الزر لتُسقط خرزة إن لم ترد السحب.\nواضغط عليه مطولًا لتصفير العداد.'],
+  ['tap', 'زر النقر', 'خرزة بشكل خرزك: اضغطها لتُسقط خرزة وتدور معها، واسحبها يمينًا أو يسارًا لتديرها بيدك.\nواضغط عليها مطولًا لتصفير العداد.'],
   ['mic', 'العدّ بالصوت', 'سجّل بصمة الذكر بصوتك ثلاث مرات، ثم اضغط هنا وقل الذكر: تسقط خرزة مع كل مرة يطابق فيها نطقك بصمتك، ولا يستجيب لغيره.'],
   ['volume', 'مستوى الصوت', 'اسحب هذا الشريط لتخفض صوت فرقعة الخرز أو ترفعه.'],
   ['reset', 'إعادة', 'يعيد العدّ إلى الصفر. وإن ضغطته خطأً فاضغط زر التراجع بجانب الميكروفون.'],

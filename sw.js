@@ -1,5 +1,5 @@
 // يعمل التطبيق دون إنترنت بعد أول فتح
-const VERSION = 'subha-v26';
+const VERSION = 'subha-v27';
 const FILES = [
  "./",
  "index.html",
@@ -247,6 +247,7 @@ self.addEventListener('fetch', e => {
   if (code) {
     e.respondWith(fetch(e.request).then(r => { const cp = r.clone(); caches.open(VERSION).then(c => c.put(e.request, cp)); return r; }).catch(() => caches.match(e.request)));
   } else {
-    e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
+    // صور الدوران وغيرها مما لم يُحفظ سلفًا: تُحفظ عند أول تنزيل لتعمل دون إنترنت
+    e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).then(res => { if (res.ok) { const cp = res.clone(); caches.open(VERSION).then(c => c.put(e.request, cp)); } return res; })));
   }
 });

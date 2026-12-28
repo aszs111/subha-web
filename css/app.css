@@ -59,15 +59,14 @@ button.icon { width: 48px; height: 48px; display: grid; place-items: center; col
 button.icon:active { background: rgba(255,255,255,.08); }
 
 #tapBtn {
-  position: absolute; left: 26px; bottom: calc(var(--safe-bottom) + 62px);
-  width: 112px; height: 112px; border-radius: 50%;
-  background: radial-gradient(circle at 34% 30%, color-mix(in srgb, var(--btn) 55%, white) 0%, var(--btn) 45%, color-mix(in srgb, var(--btn) 45%, black) 100%);
-  border: 1.5px solid color-mix(in srgb, var(--btn) 50%, white);
-  box-shadow: 0 8px 28px color-mix(in srgb, var(--btn) 55%, transparent);
+  position: absolute; left: 22px; bottom: calc(var(--safe-bottom) + 60px);
+  width: 118px; height: 118px; border: 0; padding: 0; border-radius: 50%;
+  background-color: transparent; background-repeat: no-repeat; background-size: 1600% 100%; background-position: 0 0;
+  filter: drop-shadow(0 10px 12px rgba(0,0,0,.55));
   transition: transform .08s;
-  touch-action: manipulation;
+  touch-action: none;
 }
-#tapBtn::after { content: ""; position: absolute; left: 12%; top: 10%; width: 44%; height: 30%; border-radius: 50%; background: radial-gradient(ellipse, rgba(255,255,255,.55), transparent 70%); }
+#tapBtn.nospin { background-image: radial-gradient(circle at 34% 30%, color-mix(in srgb, var(--btn) 55%, white) 0%, var(--btn) 45%, color-mix(in srgb, var(--btn) 45%, black) 100%); background-size: 100% 100%; }
 #tapBtn.down { transform: scale(.9); }
 
 #undoBtn { position: absolute; left: 150px; bottom: calc(var(--safe-bottom) + 120px); width: 56px; height: 56px; display: grid; place-items: center; }
