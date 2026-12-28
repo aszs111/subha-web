@@ -44,6 +44,7 @@ const BEAD_STYLES = [
   { id: 'rainbow_wood', name: 'خشب الكافور الملوّن', thread: '#D9C080', accent: '#8FD060', button: '#B83A1E' },
   { id: 'faturan_apricot', name: 'فاتوران مشمشي', thread: '#E8D8C8', accent: '#F59070', button: '#D8502A' },
   { id: 'yusr_inlay', name: 'يُسر مطعّم', thread: '#2A2A2A', accent: '#E8A030', button: '#1A1A1A' },
+  { id: 'blue_gold', name: 'كحلي بدوّامات كهرمانية', thread: '#1E2A6A', accent: '#E8C040', button: '#1A2470' },
 ];
 const beadStyle = id => BEAD_STYLES.find(s => s.id === id) || BEAD_STYLES[0];
 
