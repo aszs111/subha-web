@@ -419,7 +419,6 @@ function openAdhkar(push = true) {
       ${sel ? `<span class="check">${ICON.check}</span>` : ''}
       <div class="txt"><div class="t">${esc(d.text)}</div>
       <div class="meta">الهدف: ${d.target > 0 ? ar(d.target) : 'بلا حد'} · العدد: ${ar(d.count)} · المجموع: ${ar(d.total)}</div></div>
-      <button class="icon ${hv ? 'has' : ''}" data-voice="${d.id}" aria-label="${hv ? 'بصمة الصوت مسجّلة' : 'تسجيل بصمة الصوت'}">${hv ? ICON.mic : ICON.micNone}</button>
       <button class="icon" data-edit="${d.id}" aria-label="تعديل">${ICON.edit}</button></div>`;
   }).join('');
   showPage('adhkar', bar('الأذكار') + items + `<div style="height:90px"></div><button class="fab" id="addD">${ICON.add} إضافة ذكر</button>`, () => {
@@ -550,15 +549,6 @@ function openSettings(push = true) {
     ${sw('keepOn', 'إبقاء الشاشة مضاءة', 'أثناء التسبيح في الشاشة الرئيسية')}
     ${sw('sway', 'تأرجح الخيط مع ميل الجوال', 'يتدلى الخيط ويتأرجح كالمسبحة الحقيقية')}
 
-    <div class="section">العدّ بالصوت (بصمة صوتك)</div>
-    <div class="para">سجّل كل ذكر بصوتك ثلاث مرات (زر الميكروفون في قائمة الأذكار)، ثم اضغط زر الميكروفون في الشاشة الرئيسية وقل الذكر: تسقط خرزة كلما طابق نطقُك البصمة، ولا يستجيب لغيره. وكلما سجّلتَ أذكارًا أكثر زاد التمييز بينها. يعمل داخل المتصفح دون إرسال شيء، ولا يحفظ تسجيلاتك الصوتية بل بصمتها فقط.</div>
-    <div class="row" style="padding-top:0"><button class="textbtn" id="enr">${hv ? 'إعادة تسجيل' : 'تسجيل'} بصمة «${esc(d.text.slice(0, 24))}»</button>
-      ${hv ? '<button class="textbtn danger" id="delV">حذف</button>' : ''}</div>
-    ${sl('voiceSens', 'حساسية الميكروفون', 'منخفضة', 'عالية')}
-    <div class="note">ارفعها إن كان صوتك خافتًا أو الجوال بعيدًا، واخفضها في المكان المزعج.</div>
-    ${sl('matchStrict', 'دقة التمييز', 'متساهل', 'صارم')}
-    <div class="note">إن رفض نطقك الصحيح أحيانًا فاجعله أكثر تساهلًا، وإن استجاب لكلام آخر فاجعله أشد صرامة.</div>
-
     <div class="section">الخطة</div>
     <div class="row" style="padding-bottom:0"><div class="txt"><div class="t">الذكر الحالي: ${esc(d.text)}</div>
       <div class="s" id="planTxt">أريد أن أذكره: ${d.target > 0 ? ar(d.target) + ' مرة' : 'بلا حد'}</div></div></div>
@@ -594,8 +584,6 @@ function openSettings(push = true) {
     });
     $('#goBeads').onclick = () => openBeads();
     $('#goAdhkar').onclick = () => openAdhkar();
-    $('#enr').onclick = () => openEnroll(d, () => openSettings(false));
-    const dv = $('#delV'); if (dv) dv.onclick = () => { VoiceStore.remove(d.id); openSettings(false); };
     $('#replay').onclick = () => { S.tipsOff = false; save(); closeAllPages(); setTimeout(showTips, 400); };
   }, push);
 }
@@ -677,7 +665,7 @@ const TIPS = [
   ['volume', 'مستوى الصوت', 'اسحب هذا الشريط لتخفض صوت فرقعة الخرز أو ترفعه.'],
   ['reset', 'إعادة', 'يعيد العدّ إلى الصفر. وإن ضغطته خطأً فاضغط زر التراجع بجانب الميكروفون.'],
   ['save', 'حفظ موضع الوقوف', 'إذا توقفت فاضغط هنا ثم «احفظ ما وصلتَ إليه»، فيُحفظ الذكر وعدده. وإذا أردت أن تكمل فاضغطه واختر الذكر من القائمة، فتستأنف من العدد نفسه.'],
-  ['settings', 'الإعدادات', 'الصوت والاهتزاز، والخطة وعدد المرات، والعدّ بالصوت، والخلفية، وتأرجح الخيط مع ميل الجوال، وإعادة عرض هذه التلميحات.'],
+  ['settings', 'الإعدادات', 'الصوت والاهتزاز، والخطة وعدد المرات، والخلفية، وتأرجح الخيط مع ميل الجوال، وإعادة عرض هذه التلميحات.'],
 ];
 function showTips() {
   const box = $('#tips'); let step = 0;
