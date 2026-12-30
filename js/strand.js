@@ -45,6 +45,15 @@ const BEAD_STYLES = [
   { id: 'faturan_apricot', name: 'فاتوران مشمشي', thread: '#E8D8C8', accent: '#F59070', button: '#D8502A' },
   { id: 'yusr_inlay', name: 'يُسر مطعّم', thread: '#2A2A2A', accent: '#E8A030', button: '#1A1A1A' },
   { id: 'blue_gold', name: 'كحلي بدوّامات كهرمانية', thread: '#1E2A6A', accent: '#E8C040', button: '#1A2470' },
+  { id: 'bk_coral', name: 'بكلايت مرجاني', thread: '#E8B0A0', accent: '#FF9E86', button: '#E8705A' },
+  { id: 'bk_sky', name: 'بكلايت سماوي', thread: '#E05050', accent: '#7FC0F5', button: '#3A8AD8' },
+  { id: 'bk_raspberry', name: 'بكلايت وردي مُرخّم', thread: '#C8C8C8', accent: '#F27A90', button: '#C8304A' },
+  { id: 'bk_apple', name: 'بكلايت تفاحي', thread: '#C8C8C8', accent: '#C9D870', button: '#7A8A30' },
+  { id: 'bk_chernobyl', name: 'بكلايت تشرنوبل', thread: '#3A3A3A', accent: '#C8D4CC', button: '#6A766E' },
+  { id: 'bk_multicolor', name: 'بكلايت ملتي كلر', thread: '#7A1E1E', accent: '#F0C040', button: '#7A2A1A' },
+  { id: 'bk_yellow', name: 'بكلايت أصفر', thread: '#E8B020', accent: '#FFD84A', button: '#E0A010' },
+  { id: 'bk_goldleaf', name: 'بكلايت محشر بورق الذهب', thread: '#D9D9D9', accent: '#FFC44A', button: '#C9801A' },
+  { id: 'bk_tortoise', name: 'بكلايت سُلحفائي', thread: '#6A3A1A', accent: '#E0A050', button: '#8A5020' },
 ];
 const beadStyle = id => BEAD_STYLES.find(s => s.id === id) || BEAD_STYLES[0];
 
